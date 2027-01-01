@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saudi - Scanify AI</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    function handleGlobalCrash(errorMsg) {
+      console.error('[Global Error]:', errorMsg);
+      const root = document.getElementById('root');
+      // Only render emergency fallback if root is completely empty (failed before React mounted)
+      if (root && (!root.children || root.children.length === 0) && !document.getElementById('emergency-fallback')) {
+        const fallback = document.createElement('div');
+        fallback.id = 'emergency-fallback';
+        fallback.setAttribute('style', 'position:fixed;inset:0;background:#f8fafc;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;padding:24px;z-index:99999;');
+        fallback.innerHTML = `
+          <div style="background:#fff;border-radius:16px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.08);padding:32px;max-width:480px;width:100%;text-align:center;border:1px solid #e2e8f0;">
+            <div style="width:48px;height:48px;background:#fef3c7;color:#d97706;border-radius:12px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:24px;">⚠️</div>
+            <h2 style="font-size:18px;font-weight:700;color:#1e293b;margin:0 0 8px;">Unable to load application</h2>
+            <p style="font-size:14px;color:#64748b;line-height:1.5;margin:0 0 24px;">We encountered an issue loading required resources. Please check your internet connection and try reloading.</p>
+            <button onclick="window.location.reload()" style="background:#0f172a;color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;">
+              Reload Page
+            </button>
+          </div>
+        `;
+        document.body.appendChild(fallback);
+      }
+    }
+
+    window.addEventListener('error', function(event) {
+      handleGlobalCrash(event.error ? (event.error.stack || event.error.message) : event.message);
+    });
+    window.addEventListener('unhandledrejection', function(event) {
+      console.warn('[Unhandled Rejection]:', event.reason);
+    });
+  </script>
+</body>
+
+</html>
